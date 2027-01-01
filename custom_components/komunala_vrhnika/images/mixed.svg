@@ -11,7 +11,7 @@
 <path d="M178 176 L194 804" stroke="#77797e" stroke-width="2" fill="none" opacity=".5"/>
 <path d="M345 190 Q322 520 292 830" stroke="#77797e" stroke-width="7" fill="none" opacity=".35"/>
 <path d="M500 752 Q482 640 566 622 L558 690 Z" fill="#222325"/>
-<g transform="translate(548 708)"><ellipse cx="-10" cy="2" rx="44" ry="66" fill="#111"/><ellipse rx="44" ry="66" fill="#2c2c2e"/><ellipse rx="30" ry="47" fill="#66686c"/><ellipse rx="25" ry="41" fill="#3b3c3f"/>
+<g transform="translate(548 708)"><ellipse cx="-10" cy="2" rx="44" ry="66" fill="#111"/><ellipse rx="44" ry="66" fill="#2c2c2e"/><ellipse rx="30" ry="47" fill="#66686c"/><ellipse rx="25" ry="41" fill="#3b3c40"/>
 <path d="M0-41V41M-25 0H25M-18-29L18 29M18-29L-18 29" stroke="#7d7f84" stroke-width="5"/><ellipse rx="8" ry="12" fill="#8b8d92"/></g>
 <path d="M104 158 L128 162 L120 196 Z M182 166 L214 170 L204 210 Z M260 175 L292 179 L284 218 Z" fill="#222325"/>
 <path d="M28 104 L336 138 L336 184 L36 150 Q28 148 28 140 Z" fill="#3b3c3f"/>

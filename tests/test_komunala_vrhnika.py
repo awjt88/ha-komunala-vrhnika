@@ -48,6 +48,7 @@ async def test_next_dates_roll_over_after_midnight(hass, freezer, hass_client_no
     assert (mixed.state, mixed.attributes["kdaj"]) == ("2027-01-11", "jutri")
     picture = await (await hass_client_no_auth()).get(mixed.attributes["entity_picture"])
     assert (picture.status, picture.content_type) == (200, "image/svg+xml")
+    assert "?v=" in mixed.attributes["entity_picture"]  # or browsers keep the old picture after an update
     bio = hass.states.get("sensor.odvoz_bio")
     assert (bio.state, bio.attributes["kdaj"]) == ("2027-01-18", "čez 8 dni")
 

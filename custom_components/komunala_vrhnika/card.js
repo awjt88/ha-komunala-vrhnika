@@ -1,8 +1,19 @@
 // Dashboard card: one row per bin with a bar that fills up day by day until collection.
 const BINS = {
-  mixed: { entity: "sensor.odvoz_mesani_odpadki", label: "Mešani odpadki" },
-  bio: { entity: "sensor.odvoz_bio", label: "Bio odpadki" },
-  packaging: { entity: "sensor.odvoz_embalaza", label: "Embalaža" },
+  mixed: { entity: "sensor.odvoz_mesani_odpadki", label: "Mešani odpadki", color: "black" },
+  bio: { entity: "sensor.odvoz_bio", label: "Bio odpadki", color: "green" },
+  packaging: { entity: "sensor.odvoz_embalaza", label: "Embalaža", color: "yellow" },
+};
+// Shades of the bin: shadow, body, lit edge, highlight. The pictures are drawn in the shades of the bin's own color.
+export const COLORS = {
+  green: { label: "Zelena", shades: ["#1b4a24", "#2f7d3b", "#3a9048", "#7fc08a"] },
+  brown: { label: "Rjava", shades: ["#4a2a12", "#744520", "#875428", "#b98352"] },
+  black: { label: "Črna", shades: ["#222325", "#3b3c3f", "#4b4c50", "#77797e"] },
+  grey: { label: "Siva", shades: ["#55585d", "#85898f", "#989ca2", "#c3c6ca"] },
+  yellow: { label: "Rumena", shades: ["#b98600", "#eab308", "#f5c528", "#ffe58a"] },
+  blue: { label: "Modra", shades: ["#12386b", "#1f5fa8", "#2b71bf", "#7fb0e4"] },
+  red: { label: "Rdeča", shades: ["#6e1414", "#b3261e", "#c93a31", "#ea8a83"] },
+  orange: { label: "Oranžna", shades: ["#9a4700", "#e06c00", "#f08224", "#ffbd80"] },
 };
 const STYLES = { dashes: "Črtice", dots: "Pike", bar: "Neprekinjena črta" };
 const NUMBERS = {
@@ -11,7 +22,11 @@ const NUMBERS = {
 };
 const ALWAYS = "always";
 // A new card starts with these, because an empty dropdown in the card settings says nothing.
-const STUB = { style: "dashes", mixed: ALWAYS, bio: ALWAYS, packaging: ALWAYS };
+const STUB = {
+  style: "dashes",
+  ...Object.fromEntries(Object.entries(BINS).flatMap(([kind, { color }]) => [[kind, ALWAYS], [`${kind}_color`, color]])),
+};
+const options = (choices) => Object.entries(choices).map(([value, { label }]) => ({ value, label }));
 
 // Only theme variables, so the card follows any theme.
 const STYLE = `
@@ -20,6 +35,7 @@ const STYLE = `
   /* A big icon may take a quarter of the card at most, so the names stay readable in a narrow one. */
   .bin { display: grid; grid-template-columns: min(var(--icon, 36px), 25cqi) 1fr auto; grid-template-rows: 1fr auto auto 1fr; column-gap: 12px; align-items: center; }
   img { grid-row: 1 / -1; width: min(var(--icon, 36px), 25cqi); aspect-ratio: 3 / 4; object-fit: contain; }
+  img:not([src]) { visibility: hidden; } /* no empty frame while a picture loads */
   .name, .when { grid-row: 2; align-self: baseline; font-size: 14px; font-weight: 500; line-height: 20px; }
   .when { white-space: nowrap; }
   .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -59,23 +75,26 @@ class KomunalaVrhnikaCard extends HTMLElement {
             select: {
               multiple: true,
               mode: "list",
-              options: Object.entries(BINS).map(([value, { label }]) => ({ value, label })),
+              options: options(BINS),
             },
           },
         },
-        ...Object.keys(BINS).map((kind) => ({
-          name: kind,
-          selector: {
-            select: {
-              mode: "dropdown",
-              options: [
-                { value: ALWAYS, label: "Vedno" },
-                { value: 0, label: "Na dan odvoza" },
-                ...Array.from({ length: 14 }, (_, i) => ({ value: i + 1, label: `${i + 1} ${i ? "dni" : "dan"} prej` })),
-              ],
+        ...Object.keys(BINS).flatMap((kind) => [
+          {
+            name: kind,
+            selector: {
+              select: {
+                mode: "dropdown",
+                options: [
+                  { value: ALWAYS, label: "Vedno" },
+                  { value: 0, label: "Na dan odvoza" },
+                  ...Array.from({ length: 14 }, (_, i) => ({ value: i + 1, label: `${i + 1} ${i ? "dni" : "dan"} prej` })),
+                ],
+              },
             },
           },
-        })),
+          { name: `${kind}_color`, selector: { select: { mode: "dropdown", options: options(COLORS) } } },
+        ]),
         {
           name: "style",
           selector: {
@@ -91,11 +110,11 @@ class KomunalaVrhnikaCard extends HTMLElement {
       computeLabel: ({ name }) =>
         ({ bins: "Kateri zabojniki", style: "Prikaz odštevanja" })[name] ??
         NUMBERS[name]?.label ??
-        `${BINS[name].label}: kdaj se pokaže`,
+        (BINS[name] ? `${BINS[name].label}: kdaj se pokaže` : `${colored(name).label}: barva zabojnika`),
       computeHelper: ({ name }) =>
         ({ bins: "Nič izbrano = vsi", style: "Prazno = črtice", icon_size: "", count: "Ena na dan: 14 pokaže zadnjih 14 dni pred odvozom" })[
           name
-        ] ?? "Prazno = vedno",
+        ] ?? (BINS[name] ? "Prazno = vedno" : `Prazno = ${COLORS[colored(name).color].label.toLowerCase()}`),
     };
   }
 
@@ -112,6 +131,9 @@ class KomunalaVrhnikaCard extends HTMLElement {
       const days = config[kind] ?? ALWAYS;
       if (days !== ALWAYS && (!Number.isInteger(days) || days < 0)) {
         throw new Error(`${kind}: vpišite celo število dni ali ${ALWAYS}`);
+      }
+      if (!Object.hasOwn(COLORS, config[`${kind}_color`] ?? BINS[kind].color)) {
+        throw new Error(`${kind}_color: dovoljeno je ${Object.keys(COLORS).join(", ")}`);
       }
     }
     if (!Object.hasOwn(STYLES, config.style ?? "dashes")) {
@@ -186,6 +208,31 @@ export function segments(dni, { style, count }) {
   return '<i class="on"></i>'.repeat(days - left) + "<i></i>".repeat(left);
 }
 
+const colored = (name) => BINS[name.replace("_color", "")];
+
+/** The picture in another color: the shades of one color replaced by those of the other. */
+export function recolor(svg, from, to) {
+  return svg.replace(/#[0-9a-f]{6}/g, (shade) => COLORS[to].shades[COLORS[from].shades.indexOf(shade)] ?? shade);
+}
+
+const pictures = {}; // recolored ones, so a redraw does not flicker
+
+async function paint(img, kind, color, fallback) {
+  const key = `${kind} ${color}`;
+  if (!pictures[key]) {
+    try {
+      // The version from the address of this file, so an update never recolors an old cached picture.
+      const response = await fetch(`/komunala_vrhnika/${kind}.svg${new URL(import.meta.url).search}`);
+      if (!response.ok) throw new Error(response.status);
+      pictures[key] = `data:image/svg+xml,${encodeURIComponent(recolor(await response.text(), BINS[kind].color, color))}`;
+    } catch {
+      img.src = fallback;
+      return;
+    }
+  }
+  img.src = pictures[key];
+}
+
 function row({ kind, state: { state, attributes }, due }, config) {
   const { dni, kdaj, entity_picture } = attributes;
   const bin = document.createElement("div");
@@ -193,7 +240,9 @@ function row({ kind, state: { state, attributes }, due }, config) {
   bin.className = `bin ${look} ${dni <= 1 ? "soon" : ""} ${due ? "" : "off"}`;
   bin.innerHTML = `<img alt=""><div class="name"></div><div class="when"><span></span><span class="date"></span></div>
     <div class="bar" aria-hidden="true">${segments(dni, config)}</div>`;
-  bin.querySelector("img").src = entity_picture;
+  const color = config[`${kind}_color`];
+  if (color) paint(bin.querySelector("img"), kind, color, entity_picture);
+  else bin.querySelector("img").src = entity_picture;
   bin.querySelector(".name").textContent = BINS[kind].label; // not friendly_name: that one is English when Home Assistant is
   bin.querySelector(".when span").textContent = kdaj;
   bin.querySelector(".date").textContent = new Date(`${state}T00:00`).toLocaleDateString("sl-SI", {

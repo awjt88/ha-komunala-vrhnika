@@ -1,11 +1,12 @@
 // Run: node --test tests/card.test.mjs
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 globalThis.window = {};
 globalThis.HTMLElement = class {};
 globalThis.customElements = { whenDefined: async () => {}, define: (_, card) => (globalThis.Card = card) };
-const { segments, upcoming } = await import("../custom_components/komunala_vrhnika/card.js");
+const { COLORS, recolor, segments, upcoming } = await import("../custom_components/komunala_vrhnika/card.js");
 
 const bin = (dni) => ({ attributes: { dni } });
 const due = (config, ...states) => upcoming(states, config).map((b) => [b.state.attributes.dni, b.due]);
@@ -64,4 +65,22 @@ test("the card is offered for its bins and its update entity only", () => {
   };
   const offered = (id) => window.customCards[0].getEntitySuggestion({ states }, id) !== null;
   assert.deepEqual(["sensor.odvoz_bio", "update.a", "update.b", "sensor.other"].map(offered), [true, true, false, false]);
+});
+
+test("every picture can be recolored, without touching the sticker and the wheel", () => {
+  for (const [kind, own] of [["mixed", "black"], ["bio", "green"], ["packaging", "yellow"]]) {
+    const svg = readFileSync(new URL(`../custom_components/komunala_vrhnika/images/${kind}.svg`, import.meta.url), "utf8");
+    for (const shade of COLORS[own].shades) assert.ok(svg.includes(shade), `${kind} ${shade}`);
+    const wheel = (text) => text.match(/<g transform="translate\(548 708\)">[^]*?<\/g>/)[0];
+    for (const color of Object.keys(COLORS)) {
+      const painted = recolor(svg, own, color);
+      for (const shade of COLORS[color].shades) assert.ok(painted.includes(shade), `${kind} ${color} ${shade}`);
+      assert.equal(wheel(painted), wheel(svg));
+    }
+  }
+});
+
+test("an unknown color is refused", () => {
+  for (const bio_color of ["pink", "toString", 3]) assert.throws(() => new Card().setConfig({ bio_color }), /bio_color/);
+  new Card().setConfig({ bio_color: "brown", mixed_color: null });
 });

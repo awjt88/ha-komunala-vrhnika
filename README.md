@@ -2,7 +2,7 @@
 
 Home Assistant integration.
 
-Shows when the mixed (black), bio (brown) and packaging (yellow) bins are collected in the
+Shows when the mixed (black), bio (green) and packaging (yellow) bins are collected in the
 municipality of Vrhnika, Slovenia. Dates come from the
 [2027 schedule](https://www.kpv.si/mDejavnosti/rzo/rzoUrnik.html) of Komunalno podjetje Vrhnika,
 including holiday shifts. Unofficial, not affiliated with KPV.
@@ -53,6 +53,7 @@ In the card settings (the pencil on the card):
 - **Kateri zabojniki**: tick the bins you want on the card. With none ticked, it shows all.
 - **Kdaj se pokaže**, for each bin: **Vedno** shows it all the time, the other choices only from that many days before its
   collection. When no bin is close enough, the whole card disappears. While you edit the dashboard, hidden bins are faded.
+- **Barva zabojnika**, for each bin: green, brown, black, grey, yellow, blue, red or orange, to match the bin you have at home.
 - **Prikaz odštevanja**: dashes, dots or one continuous bar.
 - **Velikost ikone**: size of the bin pictures, at most a quarter of the card's width.
 - **Število pik ali črtic**: 14 by default. One is one day, so the continuous bar covers the same number of days.
@@ -64,6 +65,7 @@ type: custom:komunala-vrhnika-card
 bins: [mixed, bio]  # leave out to show all
 mixed: 3            # show from 3 days before the collection
 bio: always         # show all the time, same as leaving it out
+bio_color: brown    # green, brown, black, grey, yellow, blue, red or orange; also mixed_color and packaging_color
 style: dots         # dashes (default), dots or bar
 icon_size: 48       # 24 to 96, default 36
 count: 10           # 3 to 31, default 14

@@ -6,6 +6,7 @@ from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+from homeassistant.loader import async_get_integration
 from homeassistant.util import dt as dt_util
 
 from . import DOMAIN, dates_of, load_schedule, routes_of
@@ -22,8 +23,9 @@ async def async_setup_entry(
     hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback
 ) -> None:
     schedule = await hass.async_add_executor_job(load_schedule)
+    version = (await async_get_integration(hass, DOMAIN)).version
     async_add_entities(
-        NextCollectionSensor(entry, kind, dates_of(entry, schedule, kind))
+        NextCollectionSensor(entry, kind, dates_of(entry, schedule, kind), version)
         for kind in BINS
         if kind in routes_of(entry)
     )
@@ -34,11 +36,12 @@ class NextCollectionSensor(SensorEntity):
     _attr_device_class = SensorDeviceClass.DATE
     _attr_has_entity_name = True
 
-    def __init__(self, entry: ConfigEntry, kind: str, dates: list[date]) -> None:
+    def __init__(self, entry: ConfigEntry, kind: str, dates: list[date], version: str) -> None:
         self._dates = dates
         self._attr_unique_id = f"{entry.entry_id}_{kind}"
         self._attr_translation_key = kind
-        self._attr_entity_picture = f"/{DOMAIN}/{kind}.svg"
+        # The version makes browsers drop the old picture after an update.
+        self._attr_entity_picture = f"/{DOMAIN}/{kind}.svg?v={version}"
         self.entity_id = BINS[kind]
 
     @property
