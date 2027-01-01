@@ -1,4 +1,6 @@
-# Komunala Vrhnika for Home Assistant
+# Komunala Vrhnika - Odvoz odpadkov
+
+Home Assistant integration.
 
 Shows when the mixed (black), bio (brown) and packaging (yellow) bins are collected in the
 municipality of Vrhnika, Slovenia. Dates come from the
@@ -14,8 +16,8 @@ Address lookup by home location: © OpenStreetMap contributors.
    - **Home Assistant 2026.11 or newer:** **Settings → Marketplace → Add from link**, enter
      `https://github.com/awjt88/ha-komunala-vrhnika` and select **Add**. It asks you to connect GitHub the first time.
    - **Older, with HACS:** HACS → ⋮ → **Custom repositories**, add the same address, type **Integration**.
-2. Open **Komunala Vrhnika** in the list, install it and restart Home Assistant.
-3. **Settings → Devices & services → Add integration → Komunala Vrhnika**, then choose how to find your routes:
+2. Open **Komunala Vrhnika - Odvoz odpadkov** in the list, install it and restart Home Assistant.
+3. **Settings → Devices & services → Add integration → Komunala Vrhnika - Odvoz odpadkov**, then choose how to find your routes:
    - **Use my home location** looks up the address of your Home Assistant home. This sends its coordinates to
      [OpenStreetMap](https://operations.osmfoundation.org/policies/nominatim/), once, and only if you pick it.
    - **Search for my address**: type your street or village and enter the house number. Nothing is sent anywhere.
@@ -23,7 +25,7 @@ Address lookup by home location: © OpenStreetMap contributors.
 
 ## Settings
 
-**Settings → Devices & services → Komunala Vrhnika → gear icon**:
+**Settings → Devices & services → Komunala Vrhnika - Odvoz odpadkov → gear icon**:
 
 - **Change your address or routes**, with the same three choices as above.
 - **Add dates for a new year**: when KPV publishes the new schedule, paste the dates of your route for each

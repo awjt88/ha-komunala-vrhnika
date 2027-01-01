@@ -165,7 +165,7 @@ class KomunalaVrhnikaConfigFlow(RouteSteps, ConfigFlow, domain=DOMAIN):
         return {}
 
     def _finish(self, routes):
-        return self.async_create_entry(title="Komunala Vrhnika", data=routes)
+        return self.async_create_entry(title="Komunala Vrhnika - Odvoz odpadkov", data=routes)
 
 
 class KomunalaVrhnikaOptionsFlow(RouteSteps, OptionsFlowWithReload):

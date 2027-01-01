@@ -126,7 +126,7 @@ function empty() {
   const text = document.createElement("div");
   text.className = "empty";
   text.textContent =
-    "Ni podatkov. Dodajte integracijo Komunala Vrhnika v Nastavitve → Naprave in storitve in izberite svojo ulico.";
+    "Ni podatkov. Dodajte integracijo Komunala Vrhnika - Odvoz odpadkov v Nastavitve → Naprave in storitve in izberite svojo ulico.";
   return text;
 }
 

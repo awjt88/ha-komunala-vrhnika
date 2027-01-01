@@ -1,6 +1,6 @@
 {
   "domain": "komunala_vrhnika",
-  "name": "Komunala Vrhnika",
+  "name": "Komunala Vrhnika - Odvoz odpadkov",
   "after_dependencies": ["frontend"],
   "codeowners": ["@awjt88"],
   "config_flow": true,
@@ -10,5 +10,5 @@
   "iot_class": "calculated",
   "issue_tracker": "https://github.com/awjt88/ha-komunala-vrhnika/issues",
   "single_config_entry": true,
-  "version": "2027.3.1"
+  "version": "2027.3.2"
 }
