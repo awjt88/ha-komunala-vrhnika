@@ -12,11 +12,10 @@ Address lookup by home location: © OpenStreetMap contributors.
 
 ## Install
 
-1. Add this repository:
-   - **Home Assistant 2026.11 or newer:** **Settings → Marketplace → Add from link**, enter
-     `https://github.com/awjt88/ha-komunala-vrhnika` and select **Add**. It asks you to connect GitHub the first time.
-   - **Older, with HACS:** HACS → ⋮ → **Custom repositories**, add the same address, type **Integration**.
-2. Open **Komunala Vrhnika - Odvoz odpadkov** in the list, install it and restart Home Assistant.
+1. Find the integration:
+   - **Home Assistant 2026.11 or newer:** open **Settings → Marketplace** and search for **Komunala Vrhnika**.
+   - **Older, with HACS:** open **HACS** and search for **Komunala Vrhnika**.
+2. Open **Komunala Vrhnika - Odvoz odpadkov**, install it and restart Home Assistant.
 3. **Settings → Devices & services → Add integration → Komunala Vrhnika - Odvoz odpadkov**, then choose how to find your routes:
    - **Use my home location** looks up the address of your Home Assistant home. This sends its coordinates to
      [OpenStreetMap](https://operations.osmfoundation.org/policies/nominatim/), once, and only if you pick it.
