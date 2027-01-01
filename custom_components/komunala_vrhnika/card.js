@@ -1,14 +1,19 @@
 // Dashboard card: one row per bin with a bar that closes by one segment a day until collection.
-const BINS = ["sensor.odvoz_mesani_odpadki", "sensor.odvoz_bio", "sensor.odvoz_embalaza"];
+const BINS = {
+  mixed: { entity: "sensor.odvoz_mesani_odpadki", label: "Mešani odpadki" },
+  bio: { entity: "sensor.odvoz_bio", label: "Bio odpadki" },
+  packaging: { entity: "sensor.odvoz_embalaza", label: "Embalaža" },
+};
 const DAYS = 14;
 
 // Only theme variables, so the card follows any theme.
 const STYLE = `
-  ha-card { box-sizing: border-box; height: 100%; padding: 12px; display: flex; flex-direction: column;
+  ha-card { container-type: inline-size; box-sizing: border-box; height: 100%; padding: 12px; display: flex; flex-direction: column;
     justify-content: space-evenly; gap: 14px; color: var(--primary-text-color); }
   .bin { display: grid; grid-template-columns: 36px 1fr auto; column-gap: 12px; align-items: center; }
   img { grid-row: span 2; width: 36px; height: 48px; object-fit: contain; }
   .name, .when { font-size: 14px; font-weight: 500; line-height: 20px; }
+  .when { white-space: nowrap; }
   .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .date { font-size: 12px; font-weight: 400; color: var(--secondary-text-color); margin-inline-start: 6px; }
   .bar { grid-column: 2 / -1; display: flex; gap: 3px; margin-top: 6px; }
@@ -16,25 +21,70 @@ const STYLE = `
     background: color-mix(in srgb, var(--primary-text-color) 14%, transparent); }
   .bar i.on { background: var(--odvoz-bar-color, var(--primary-color)); }
   .soon .bar i.on { background: var(--odvoz-soon-color, var(--warning-color)); }
-  .soon .when { color: var(--odvoz-soon-color, var(--warning-color)); }
+  .soon .when span:first-child { font-weight: 700; }
+  .off { opacity: 0.4; }
   .empty { line-height: 20px; }
+  @container (max-width: 280px) {
+    .bin { grid-template-columns: 24px 1fr auto; column-gap: 8px; }
+    img { width: 24px; height: 32px; }
+    .name, .when { font-size: 12px; line-height: 16px; }
+    .date { display: none; }
+    .bar { gap: 2px; }
+    .bar i { height: 6px; }
+  }
 `;
 
+// Home Assistant replaces customElements and HTMLElement while it starts; a card defined before that is lost.
+await customElements.whenDefined("home-assistant");
+
 class KomunalaVrhnikaCard extends HTMLElement {
-  setConfig() {}
+  static getConfigForm() {
+    return {
+      schema: Object.keys(BINS).map((kind) => ({
+        name: kind,
+        selector: { number: { min: 0, max: 60, mode: "box", unit_of_measurement: "dni" } },
+      })),
+      computeLabel: ({ name }) => `${BINS[name].label}: pokaži, ko je do odvoza največ`,
+      computeHelper: () => "Prazno = vedno vidno",
+    };
+  }
+
+  setConfig(config) {
+    for (const kind of Object.keys(BINS)) {
+      const days = config[kind] ?? 0;
+      if (!Number.isInteger(days) || days < 0) throw new Error(`${kind}: vpišite celo število dni`);
+    }
+    this._config = config;
+    this._render();
+  }
+
+  // Home Assistant sets this while the dashboard is being edited.
+  set preview(preview) {
+    this._preview = preview;
+    this._render();
+  }
 
   set hass(hass) {
-    const states = BINS.map((id) => hass.states[id]);
+    const states = Object.values(BINS).map(({ entity }) => hass.states[entity]);
     if (this._states?.every((state, i) => state === states[i])) return;
     this._states = states;
+    this._render();
+  }
 
+  _render() {
+    if (!this._states || !this._config) return;
     if (!this.shadowRoot) {
       this.attachShadow({ mode: "open" }).innerHTML = `<style>${STYLE}</style><ha-card></ha-card>`;
     }
-    const bins = states
-      .filter((state) => state?.attributes.dni !== undefined)
-      .sort((a, b) => a.attributes.dni - b.attributes.dni);
-    this.shadowRoot.querySelector("ha-card").replaceChildren(...(bins.length ? bins.map(row) : [empty()]));
+    const bins = upcoming(this._states, this._config);
+    const shown = this._preview ? bins : bins.filter((bin) => bin.due);
+    this.shadowRoot.querySelector("ha-card").replaceChildren(...(bins.length ? shown.map(row) : [empty()]));
+
+    const hidden = bins.length > 0 && !shown.length;
+    if (hidden !== this.hidden) {
+      this.hidden = hidden;
+      this.dispatchEvent(new Event("card-visibility-changed")); // gives the free space to the other cards
+    }
   }
 
   getCardSize() {
@@ -46,9 +96,19 @@ class KomunalaVrhnikaCard extends HTMLElement {
   }
 }
 
-function row({ state, attributes: { dni, kdaj, friendly_name, entity_picture } }) {
+/** Bins with a known date, soonest first; due = close enough to show, by the days in the card settings. */
+export function upcoming(states, config) {
+  return Object.keys(BINS)
+    .map((kind, i) => ({ state: states[i], within: config[kind] ?? Infinity }))
+    .filter(({ state }) => state?.attributes.dni !== undefined)
+    .map(({ state, within }) => ({ state, due: state.attributes.dni <= within }))
+    .sort((a, b) => a.state.attributes.dni - b.state.attributes.dni);
+}
+
+function row({ state: { state, attributes }, due }) {
+  const { dni, kdaj, friendly_name, entity_picture } = attributes;
   const bin = document.createElement("div");
-  bin.className = dni <= 1 ? "bin soon" : "bin";
+  bin.className = `bin ${dni <= 1 ? "soon" : ""} ${due ? "" : "off"}`;
   bin.innerHTML = `<img alt=""><div class="name"></div><div class="when"><span></span><span class="date"></span></div>
     <div class="bar" aria-hidden="true">${'<i class="on"></i>'.repeat(Math.max(0, DAYS - dni))}${"<i></i>".repeat(Math.min(DAYS, dni))}</div>`;
   bin.querySelector("img").src = entity_picture;

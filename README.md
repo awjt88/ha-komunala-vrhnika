@@ -6,7 +6,7 @@ municipality of Vrhnika, Slovenia. Dates come from the
 including holiday shifts. Unofficial, not affiliated with KPV.
 Address lookup by home location: © OpenStreetMap contributors.
 
-![Card with three bins](card.png)
+![Card with a countdown bar per bin, in a dark and a light theme](card.png)
 
 ## Install
 
@@ -44,8 +44,19 @@ type: custom:komunala-vrhnika-card
 ```
 
 Each bar has 14 segments and closes by one segment a day: empty means two weeks or more, full means the bin is
-collected today. From the day before, the bar and the text change color: time to put the bin out. The next bin
+collected today. From the day before, the bar changes color: time to put the bin out. The next bin
 to go out is always first. KPV publishes only the day, not the hour.
+
+To see a bin only when its collection is close, open the card settings and enter the number of days for that
+bin. A bin without a number is always shown; when no bin is close enough, the whole card disappears. While you
+edit the dashboard, hidden bins are faded. In YAML:
+
+```yaml
+type: custom:komunala-vrhnika-card
+mixed: 3      # show from 3 days before the collection
+bio: 1        # show from the day before
+packaging: 3
+```
 
 The card takes all colors from your theme. To change only the bars, set these in the theme:
 
