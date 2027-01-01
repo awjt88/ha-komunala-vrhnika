@@ -48,8 +48,8 @@ class NextCollectionSensor(SensorEntity):
         return next((d for d in self._dates if d >= today), None)
 
     @property
-    def extra_state_attributes(self) -> dict[str, str] | None:
+    def extra_state_attributes(self) -> dict[str, str | int] | None:
         if (value := self.native_value) is None:
             return None
         days = (value - dt_util.now().date()).days
-        return {"kdaj": {0: "danes", 1: "jutri"}.get(days, f"čez {days} dni")}
+        return {"kdaj": {0: "danes", 1: "jutri"}.get(days, f"čez {days} dni"), "dni": days}

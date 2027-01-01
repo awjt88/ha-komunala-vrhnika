@@ -3,13 +3,49 @@
     "step": {
       "user": {
         "title": "Odvoz odpadkov na Vrhniki",
-        "description": "Poiščite svojo ulico in za vsak zabojnik izberite relacijo. Če je vaša hišna številka navedena pri »malo vozilo«, izberite to. Bio ali embalažo pustite prazno, če je na vašem naslovu ne odvažajo.",
+        "menu_options": {
+          "home": "Uporabi lokacijo mojega doma",
+          "address": "Poišči moj naslov",
+          "manual": "Izberi relacije s celotnega seznama"
+        },
+        "menu_option_descriptions": {
+          "home": "Koordinate vašega doma pošlje na OpenStreetMap, da najde ulico. Rezultat nato preverite.",
+          "address": "Izberite ulico in vnesite hišno številko.",
+          "manual": "Za naslove, ki jih KPV ne navaja jasno."
+        }
+      },
+      "address": {
+        "title": "Vaš naslov",
+        "description": "Izberite ulico in vnesite hišno številko. V vaseh brez imen ulic izberite vas. Iskanje naslova po lokaciji doma: © avtorji OpenStreetMap.",
+        "data": {
+          "street": "Ulica ali vas",
+          "number": "Hišna številka"
+        }
+      },
+      "confirm": {
+        "title": "Vaši dnevi odvoza",
+        "description": "Najdeno za naslov {address}. Če sta pri zabojniku ponujeni dve relaciji, KPV vašo ulico navaja pri obeh: izberite dan, ko tovornjak pride k vam. Zabojnika, ki ni prikazan, po podatkih KPV na vašem naslovu ne odvažajo; če to ne drži, izberite relacije s celotnega seznama.",
+        "data": {
+          "mixed": "Mešani odpadki (črni zabojnik)",
+          "bio": "Bio odpadki (rjavi zabojnik)",
+          "packaging": "Embalaža (rumeni zabojnik)"
+        }
+      },
+      "manual": {
+        "title": "Izberi relacije",
+        "description": "Poiščite svojo ulico in za vsak zabojnik izberite relacijo. Če je vaša hišna številka navedena pri »malo vozilo«, izberite to.",
         "data": {
           "mixed": "Mešani odpadki (črni zabojnik)",
           "bio": "Bio odpadki (rjavi zabojnik)",
           "packaging": "Embalaža (rumeni zabojnik)"
         }
       }
+    },
+    "error": {
+      "home_not_found": "Iz lokacije doma ni bilo mogoče najti naslova na Vrhniki. Spodaj izberite svojo ulico.",
+      "number": "Vnesite hišno številko, na primer 12 ali 12a.",
+      "street": "Izberite ulico ali vas s seznama.",
+      "route": "Izberite relacijo."
     }
   },
   "options": {
@@ -18,16 +54,14 @@
         "title": "Nastavitve Komunala Vrhnika",
         "menu_options": {
           "dates": "Dodaj datume za novo leto",
-          "routes": "Spremeni relacije"
-        }
-      },
-      "routes": {
-        "title": "Spremeni relacije",
-        "description": "Za vsak zabojnik izberite relacijo s svojo ulico. Datumi, ki ste jih dodali sami, se izbrišejo pri zabojniku, ki mu spremenite relacijo.",
-        "data": {
-          "mixed": "Mešani odpadki (črni zabojnik)",
-          "bio": "Bio odpadki (rjavi zabojnik)",
-          "packaging": "Embalaža (rumeni zabojnik)"
+          "home": "Uporabi lokacijo mojega doma",
+          "address": "Poišči moj naslov",
+          "manual": "Izberi relacije s celotnega seznama"
+        },
+        "menu_option_descriptions": {
+          "home": "Koordinate vašega doma pošlje na OpenStreetMap, da najde ulico. Rezultat nato preverite.",
+          "address": "Izberite ulico in vnesite hišno številko.",
+          "manual": "Za naslove, ki jih KPV ne navaja jasno."
         }
       },
       "dates": {
@@ -44,13 +78,50 @@
         "data_description": {
           "bio": "KPV navede samo prestavljene odvoze ob praznikih in zimske odvoze na 14 dni. Te prilepite sem, obdobje tedenskega odvoza pa določite s spodnjima datumoma."
         }
+      },
+      "address": {
+        "title": "Vaš naslov",
+        "description": "Izberite ulico in vnesite hišno številko. V vaseh brez imen ulic izberite vas. Iskanje naslova po lokaciji doma: © avtorji OpenStreetMap.",
+        "data": {
+          "street": "Ulica ali vas",
+          "number": "Hišna številka"
+        }
+      },
+      "confirm": {
+        "title": "Vaši dnevi odvoza",
+        "description": "Najdeno za naslov {address}. Če sta pri zabojniku ponujeni dve relaciji, KPV vašo ulico navaja pri obeh: izberite dan, ko tovornjak pride k vam. Zabojnika, ki ni prikazan, po podatkih KPV na vašem naslovu ne odvažajo; če to ne drži, izberite relacije s celotnega seznama. Datumi, ki ste jih dodali sami, se izbrišejo pri zabojniku, ki mu spremenite relacijo.",
+        "data": {
+          "mixed": "Mešani odpadki (črni zabojnik)",
+          "bio": "Bio odpadki (rjavi zabojnik)",
+          "packaging": "Embalaža (rumeni zabojnik)"
+        }
+      },
+      "manual": {
+        "title": "Izberi relacije",
+        "description": "Poiščite svojo ulico in za vsak zabojnik izberite relacijo. Če je vaša hišna številka navedena pri »malo vozilo«, izberite to. Datumi, ki ste jih dodali sami, se izbrišejo pri zabojniku, ki mu spremenite relacijo.",
+        "data": {
+          "mixed": "Mešani odpadki (črni zabojnik)",
+          "bio": "Bio odpadki (rjavi zabojnik)",
+          "packaging": "Embalaža (rumeni zabojnik)"
+        }
       }
     },
     "error": {
       "unreadable": "Ne razumem »{detail}«. Datume zapišite tako: 24. jan, 21. feb.",
       "order": "{detail} je pred prejšnjim datumom. Pred prvi datum naslednjega leta dodajte leto: 2029 22. jan.",
       "weekday": "{detail} ni na pričakovani dan. Pri prestavljenem odvozu dodajte dan v oklepaju: 2*. nov (torek).",
-      "season": "Vnesite oba datuma tedenskega odvoza, na isti dan v tednu in manj kot leto narazen."
+      "season": "Vnesite oba datuma tedenskega odvoza, na isti dan v tednu in manj kot leto narazen.",
+      "home_not_found": "Iz lokacije doma ni bilo mogoče najti naslova na Vrhniki. Spodaj izberite svojo ulico.",
+      "number": "Vnesite hišno številko, na primer 12 ali 12a.",
+      "street": "Izberite ulico ali vas s seznama.",
+      "route": "Izberite relacijo."
+    }
+  },
+  "selector": {
+    "route": {
+      "options": {
+        "none": "Tega zabojnika nimam"
+      }
     }
   },
   "entity": {

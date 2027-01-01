@@ -3,13 +3,49 @@
     "step": {
       "user": {
         "title": "Waste collection in Vrhnika",
-        "description": "Find your street and pick its route for each bin. If your house number is listed under \"malo vozilo\" (small truck), pick that one. Leave bio or packaging empty if it is not collected at your address.",
+        "menu_options": {
+          "home": "Use my home location",
+          "address": "Search for my address",
+          "manual": "Pick routes from the full list"
+        },
+        "menu_option_descriptions": {
+          "home": "Sends the coordinates of your home to OpenStreetMap to find the street. You check the result.",
+          "address": "Pick your street and enter the house number.",
+          "manual": "For addresses KPV does not list clearly."
+        }
+      },
+      "address": {
+        "title": "Your address",
+        "description": "Choose your street and enter the house number. In villages without street names, choose the village. Address lookup by home location: © OpenStreetMap contributors.",
+        "data": {
+          "street": "Street or village",
+          "number": "House number"
+        }
+      },
+      "confirm": {
+        "title": "Your collection days",
+        "description": "Found for {address}. If a bin offers two routes, KPV lists your street on both: pick the day the truck comes to you. A bin that is not shown is not collected at your address according to KPV; if that is wrong, pick the routes from the full list instead.",
+        "data": {
+          "mixed": "Mixed waste (black bin)",
+          "bio": "Bio waste (brown bin)",
+          "packaging": "Packaging (yellow bin)"
+        }
+      },
+      "manual": {
+        "title": "Pick routes",
+        "description": "Find your street and pick its route for each bin. If your house number is listed under \"malo vozilo\" (small truck), pick that one.",
         "data": {
           "mixed": "Mixed waste (black bin)",
           "bio": "Bio waste (brown bin)",
           "packaging": "Packaging (yellow bin)"
         }
       }
+    },
+    "error": {
+      "home_not_found": "Could not find a Vrhnika address from your home location. Choose your street below.",
+      "number": "Enter a house number like 12 or 12a.",
+      "street": "Choose a street or village from the list.",
+      "route": "Choose a route."
     }
   },
   "options": {
@@ -18,16 +54,14 @@
         "title": "Komunala Vrhnika settings",
         "menu_options": {
           "dates": "Add dates for a new year",
-          "routes": "Change my routes"
-        }
-      },
-      "routes": {
-        "title": "Change my routes",
-        "description": "Pick the route with your street for each bin. Dates you added yourself are removed for a bin whose route changes.",
-        "data": {
-          "mixed": "Mixed waste (black bin)",
-          "bio": "Bio waste (brown bin)",
-          "packaging": "Packaging (yellow bin)"
+          "home": "Use my home location",
+          "address": "Search for my address",
+          "manual": "Pick routes from the full list"
+        },
+        "menu_option_descriptions": {
+          "home": "Sends the coordinates of your home to OpenStreetMap to find the street. You check the result.",
+          "address": "Pick your street and enter the house number.",
+          "manual": "For addresses KPV does not list clearly."
         }
       },
       "dates": {
@@ -44,13 +78,50 @@
         "data_description": {
           "bio": "KPV lists only holiday shifts and the fortnightly winter dates. Paste those here and set the weekly season with the two dates below."
         }
+      },
+      "address": {
+        "title": "Your address",
+        "description": "Choose your street and enter the house number. In villages without street names, choose the village. Address lookup by home location: © OpenStreetMap contributors.",
+        "data": {
+          "street": "Street or village",
+          "number": "House number"
+        }
+      },
+      "confirm": {
+        "title": "Your collection days",
+        "description": "Found for {address}. If a bin offers two routes, KPV lists your street on both: pick the day the truck comes to you. A bin that is not shown is not collected at your address according to KPV; if that is wrong, pick the routes from the full list instead. Dates you added yourself are removed for a bin whose route changes.",
+        "data": {
+          "mixed": "Mixed waste (black bin)",
+          "bio": "Bio waste (brown bin)",
+          "packaging": "Packaging (yellow bin)"
+        }
+      },
+      "manual": {
+        "title": "Pick routes",
+        "description": "Find your street and pick its route for each bin. If your house number is listed under \"malo vozilo\" (small truck), pick that one. Dates you added yourself are removed for a bin whose route changes.",
+        "data": {
+          "mixed": "Mixed waste (black bin)",
+          "bio": "Bio waste (brown bin)",
+          "packaging": "Packaging (yellow bin)"
+        }
       }
     },
     "error": {
       "unreadable": "Cannot read \"{detail}\". Write dates like 24. jan, 21. feb.",
       "order": "{detail} comes before the previous date. Put the next year in front of its first date: 2029 22. jan.",
       "weekday": "{detail} is not on the expected day. A holiday shift needs its day in brackets: 2*. nov (torek).",
-      "season": "Set both weekly dates, on the same weekday and less than a year apart."
+      "season": "Set both weekly dates, on the same weekday and less than a year apart.",
+      "home_not_found": "Could not find a Vrhnika address from your home location. Choose your street below.",
+      "number": "Enter a house number like 12 or 12a.",
+      "street": "Choose a street or village from the list.",
+      "route": "Choose a route."
+    }
+  },
+  "selector": {
+    "route": {
+      "options": {
+        "none": "I do not have this bin"
+      }
     }
   },
   "entity": {
