@@ -45,19 +45,29 @@ Dashboard → Edit → **Add card**, search for **Odvoz odpadkov**. Or in YAML:
 type: custom:komunala-vrhnika-card
 ```
 
-Each bar has 14 segments and closes by one segment a day: empty means two weeks or more, full means the bin is
+Each bar has 14 segments, unless you change that, and fills by one a day: empty means two weeks or more, full means the bin is
 collected today. From the day before, the bar changes color: time to put the bin out. The next bin
 to go out is always first. KPV publishes only the day, not the hour.
 
-In the card settings, tick the bins you want on the card; with none ticked, it shows all. To see a bin only when
-its collection is close, enter the number of days for that bin. A bin without a number is always shown; when no
-bin is close enough, the whole card disappears. While you edit the dashboard, hidden bins are faded. In YAML:
+In the card settings (the pencil on the card):
+
+- **Kateri zabojniki**: tick the bins you want on the card. With none ticked, it shows all.
+- **Kdaj se pokaže**, for each bin: **Vedno** shows it all the time, the other choices only from that many days before its
+  collection. When no bin is close enough, the whole card disappears. While you edit the dashboard, hidden bins are faded.
+- **Prikaz odštevanja**: dashes, dots or one continuous bar.
+- **Velikost ikone**: size of the bin pictures, at most a quarter of the card's width.
+- **Število pik ali črtic**: 14 by default. One is one day, so the continuous bar covers the same number of days.
+
+In YAML:
 
 ```yaml
 type: custom:komunala-vrhnika-card
 bins: [mixed, bio]  # leave out to show all
-mixed: 3      # show from 3 days before the collection
-bio: 1        # show from the day before
+mixed: 3            # show from 3 days before the collection
+bio: always         # show all the time, same as leaving it out
+style: dots         # dashes (default), dots or bar
+icon_size: 48       # 24 to 96, default 36
+count: 10           # 3 to 31, default 14
 ```
 
 The card takes all colors from your theme. To change only the bars, set these in the theme:
