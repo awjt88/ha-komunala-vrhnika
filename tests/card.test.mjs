@@ -19,6 +19,15 @@ test("bins without a date are left out", () => {
   assert.deepEqual(due({}, undefined, { attributes: {} }, bin(2)), [[2, true]]);
 });
 
+test("only picked bins are shown, all when none is picked", () => {
+  assert.deepEqual(due({ bins: ["packaging", "mixed"], mixed: 3 }, bin(4), bin(1), bin(2)), [[2, true], [4, false]]);
+  for (const bins of [[], null]) assert.equal(due({ bins }, bin(4), bin(1), bin(2)).length, 3);
+});
+
+test("an unknown bin is refused", () => {
+  for (const bins of ["bio", ["glass"]]) assert.throws(() => new Card().setConfig({ bins }), /bins/);
+});
+
 test("a wrong number is refused, because it would hide the bin for good", () => {
   for (const days of ["3 dni", -1, 1.5]) assert.throws(() => new Card().setConfig({ bio: days }), /bio/);
 });

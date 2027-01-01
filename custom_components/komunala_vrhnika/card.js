@@ -40,16 +40,33 @@ await customElements.whenDefined("home-assistant");
 class KomunalaVrhnikaCard extends HTMLElement {
   static getConfigForm() {
     return {
-      schema: Object.keys(BINS).map((kind) => ({
-        name: kind,
-        selector: { number: { min: 0, max: 60, mode: "box", unit_of_measurement: "dni" } },
-      })),
-      computeLabel: ({ name }) => `${BINS[name].label}: pokaži, ko je do odvoza največ`,
-      computeHelper: () => "Prazno = vedno vidno",
+      schema: [
+        {
+          name: "bins",
+          selector: {
+            select: {
+              multiple: true,
+              mode: "list",
+              options: Object.entries(BINS).map(([value, { label }]) => ({ value, label })),
+            },
+          },
+        },
+        ...Object.keys(BINS).map((kind) => ({
+          name: kind,
+          selector: { number: { min: 0, max: 60, mode: "box", unit_of_measurement: "dni" } },
+        })),
+      ],
+      computeLabel: ({ name }) =>
+        name === "bins" ? "Kateri zabojniki" : `${BINS[name].label}: pokaži, ko je do odvoza največ`,
+      computeHelper: ({ name }) => (name === "bins" ? "Nič izbrano = vsi" : "Prazno = vedno vidno"),
     };
   }
 
   setConfig(config) {
+    const picked = config.bins ?? [];
+    if (!Array.isArray(picked) || picked.some((kind) => !Object.hasOwn(BINS, kind))) {
+      throw new Error(`bins: dovoljeno je ${Object.keys(BINS).join(", ")}`);
+    }
     for (const kind of Object.keys(BINS)) {
       const days = config[kind] ?? 0;
       if (!Number.isInteger(days) || days < 0) throw new Error(`${kind}: vpišite celo število dni`);
@@ -96,10 +113,11 @@ class KomunalaVrhnikaCard extends HTMLElement {
   }
 }
 
-/** Bins with a known date, soonest first; due = close enough to show, by the days in the card settings. */
+/** Picked bins (none picked = all) with a known date, soonest first; due = close enough to show, by the days in the card settings. */
 export function upcoming(states, config) {
   return Object.keys(BINS)
-    .map((kind, i) => ({ state: states[i], within: config[kind] ?? Infinity }))
+    .map((kind, i) => ({ kind, state: states[i], within: config[kind] ?? Infinity }))
+    .filter(({ kind }) => !config.bins?.length || config.bins.includes(kind))
     .filter(({ state }) => state?.attributes.dni !== undefined)
     .map(({ state, within }) => ({ state, due: state.attributes.dni <= within }))
     .sort((a, b) => a.state.attributes.dni - b.state.attributes.dni);

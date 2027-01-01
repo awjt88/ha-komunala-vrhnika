@@ -49,15 +49,15 @@ Each bar has 14 segments and closes by one segment a day: empty means two weeks 
 collected today. From the day before, the bar changes color: time to put the bin out. The next bin
 to go out is always first. KPV publishes only the day, not the hour.
 
-To see a bin only when its collection is close, open the card settings and enter the number of days for that
-bin. A bin without a number is always shown; when no bin is close enough, the whole card disappears. While you
-edit the dashboard, hidden bins are faded. In YAML:
+In the card settings, tick the bins you want on the card; with none ticked, it shows all. To see a bin only when
+its collection is close, enter the number of days for that bin. A bin without a number is always shown; when no
+bin is close enough, the whole card disappears. While you edit the dashboard, hidden bins are faded. In YAML:
 
 ```yaml
 type: custom:komunala-vrhnika-card
+bins: [mixed, bio]  # leave out to show all
 mixed: 3      # show from 3 days before the collection
 bio: 1        # show from the day before
-packaging: 3
 ```
 
 The card takes all colors from your theme. To change only the bars, set these in the theme:
