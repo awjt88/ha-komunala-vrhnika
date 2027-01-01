@@ -12,11 +12,58 @@
       }
     }
   },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nastavitve Komunala Vrhnika",
+        "menu_options": {
+          "dates": "Dodaj datume za novo leto",
+          "routes": "Spremeni relacije"
+        }
+      },
+      "routes": {
+        "title": "Spremeni relacije",
+        "description": "Za vsak zabojnik izberite relacijo s svojo ulico. Datumi, ki ste jih dodali sami, se izbrišejo pri zabojniku, ki mu spremenite relacijo.",
+        "data": {
+          "mixed": "Mešani odpadki (črni zabojnik)",
+          "bio": "Bio odpadki (rjavi zabojnik)",
+          "packaging": "Embalaža (rumeni zabojnik)"
+        }
+      },
+      "dates": {
+        "title": "Dodaj datume za novo leto",
+        "description": "Vaše relacije: {routes}. Datumi so znani do {until}.\n\nOdprite nov [urnik KPV]({url}), kopirajte datume svoje relacije in jih prilepite spodaj, na primer: 24. jan, 21. feb, 2*. nov (torek), 2029 22. jan. Zabojnik, ki ga pustite praznega, ostane nespremenjen. Če isto leto vnesete znova, ga popravite.",
+        "data": {
+          "year": "Leto urnika",
+          "mixed": "Mešani odpadki (črni zabojnik)",
+          "bio": "Bio odpadki (rjavi zabojnik)",
+          "packaging": "Embalaža (rumeni zabojnik)",
+          "bio_from": "Bio: prvi tedenski odvoz",
+          "bio_to": "Bio: zadnji tedenski odvoz"
+        },
+        "data_description": {
+          "bio": "KPV navede samo prestavljene odvoze ob praznikih in zimske odvoze na 14 dni. Te prilepite sem, obdobje tedenskega odvoza pa določite s spodnjima datumoma."
+        }
+      }
+    },
+    "error": {
+      "unreadable": "Ne razumem »{detail}«. Datume zapišite tako: 24. jan, 21. feb.",
+      "order": "{detail} je pred prejšnjim datumom. Pred prvi datum naslednjega leta dodajte leto: 2029 22. jan.",
+      "weekday": "{detail} ni na pričakovani dan. Pri prestavljenem odvozu dodajte dan v oklepaju: 2*. nov (torek).",
+      "season": "Vnesite oba datuma tedenskega odvoza, na isti dan v tednu in manj kot leto narazen."
+    }
+  },
   "entity": {
     "sensor": {
-      "mixed": { "name": "Mešani odpadki" },
-      "bio": { "name": "Bio odpadki" },
-      "packaging": { "name": "Embalaža" }
+      "mixed": {
+        "name": "Mešani odpadki"
+      },
+      "bio": {
+        "name": "Bio odpadki"
+      },
+      "packaging": {
+        "name": "Embalaža"
+      }
     }
   }
 }

@@ -12,11 +12,58 @@
       }
     }
   },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Komunala Vrhnika settings",
+        "menu_options": {
+          "dates": "Add dates for a new year",
+          "routes": "Change my routes"
+        }
+      },
+      "routes": {
+        "title": "Change my routes",
+        "description": "Pick the route with your street for each bin. Dates you added yourself are removed for a bin whose route changes.",
+        "data": {
+          "mixed": "Mixed waste (black bin)",
+          "bio": "Bio waste (brown bin)",
+          "packaging": "Packaging (yellow bin)"
+        }
+      },
+      "dates": {
+        "title": "Add dates for a new year",
+        "description": "Your routes: {routes}. Dates are known until {until}.\n\nOpen the new [KPV schedule]({url}), copy the dates of your route and paste them below, for example: 24. jan, 21. feb, 2*. nov (torek), 2029 22. jan. Leave a bin empty to keep it as it is. Entering the same year again corrects it.",
+        "data": {
+          "year": "Year of the schedule",
+          "mixed": "Mixed waste (black bin)",
+          "bio": "Bio waste (brown bin)",
+          "packaging": "Packaging (yellow bin)",
+          "bio_from": "Bio: first weekly collection",
+          "bio_to": "Bio: last weekly collection"
+        },
+        "data_description": {
+          "bio": "KPV lists only holiday shifts and the fortnightly winter dates. Paste those here and set the weekly season with the two dates below."
+        }
+      }
+    },
+    "error": {
+      "unreadable": "Cannot read \"{detail}\". Write dates like 24. jan, 21. feb.",
+      "order": "{detail} comes before the previous date. Put the next year in front of its first date: 2029 22. jan.",
+      "weekday": "{detail} is not on the expected day. A holiday shift needs its day in brackets: 2*. nov (torek).",
+      "season": "Set both weekly dates, on the same weekday and less than a year apart."
+    }
+  },
   "entity": {
     "sensor": {
-      "mixed": { "name": "Mixed waste" },
-      "bio": { "name": "Bio waste" },
-      "packaging": { "name": "Packaging" }
+      "mixed": {
+        "name": "Mixed waste"
+      },
+      "bio": {
+        "name": "Bio waste"
+      },
+      "packaging": {
+        "name": "Packaging"
+      }
     }
   }
 }

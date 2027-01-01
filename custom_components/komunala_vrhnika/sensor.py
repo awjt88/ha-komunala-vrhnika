@@ -8,7 +8,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
 
-from . import DOMAIN, load_schedule
+from . import DOMAIN, dates_of, load_schedule, routes_of
 
 # Fixed ids, so the card in the README works in any language.
 BINS = {
@@ -23,9 +23,9 @@ async def async_setup_entry(
 ) -> None:
     schedule = await hass.async_add_executor_job(load_schedule)
     async_add_entities(
-        NextCollectionSensor(entry, kind, schedule[kind][entry.data[kind]]["dates"])
+        NextCollectionSensor(entry, kind, dates_of(entry, schedule, kind))
         for kind in BINS
-        if kind in entry.data
+        if kind in routes_of(entry)
     )
 
 
@@ -34,8 +34,8 @@ class NextCollectionSensor(SensorEntity):
     _attr_device_class = SensorDeviceClass.DATE
     _attr_has_entity_name = True
 
-    def __init__(self, entry: ConfigEntry, kind: str, dates: list[str]) -> None:
-        self._dates = [date.fromisoformat(d) for d in dates]
+    def __init__(self, entry: ConfigEntry, kind: str, dates: list[date]) -> None:
+        self._dates = dates
         self._attr_unique_id = f"{entry.entry_id}_{kind}"
         self._attr_translation_key = kind
         self._attr_entity_picture = f"/{DOMAIN}/{kind}.svg"

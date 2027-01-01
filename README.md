@@ -16,7 +16,15 @@ including holiday shifts. Unofficial, not affiliated with KPV.
 2. Open **Komunala Vrhnika** in the list, install it and restart Home Assistant.
 3. **Settings → Devices & services → Add integration → Komunala Vrhnika**, then pick the route with your street for each bin.
 
-To change a route later, delete the integration entry and add it again.
+## Settings
+
+**Settings → Devices & services → Komunala Vrhnika → gear icon**:
+
+- **Change my routes**, for example after moving.
+- **Add dates for a new year**: when KPV publishes the new schedule, paste the dates of your route for each
+  bin, e.g. `24. jan, 21. feb, 2*. nov (torek), 2029 22. jan`. Wrong weekdays, impossible dates and dates out
+  of order are refused. For bio, KPV lists only the exceptions, so also set the first and last *weekly*
+  collection. If the PDF does not let you copy the text, type the dates.
 
 ## Card
 
@@ -28,6 +36,7 @@ title: Odvoz odpadkov
 content: |
   {% set bins = expand('sensor.odvoz_mesani_odpadki', 'sensor.odvoz_bio', 'sensor.odvoz_embalaza')
      | selectattr('entity_id', 'has_value') | sort(attribute='state') | list %}
+  {% if not bins %}Ni podatkov. Dodajte integracijo **Komunala Vrhnika** v Nastavitve → Naprave in storitve in izberite svojo ulico.{% endif %}
   <table width="100%"><tr>
   {% for bin in bins %}{% set d = as_datetime(bin.state) %}
   <td align="center"><img src="{{ bin.attributes.entity_picture }}" width="100"><br>
@@ -37,7 +46,7 @@ content: |
   </tr></table>
 ```
 
-The next bin to go out is always first. KPV publishes only the day, not the hour.
+If the card shows no bins, step 3 above is not done yet. The next bin to go out is always first. KPV publishes only the day, not the hour.
 
 ## Sensors
 
@@ -61,6 +70,8 @@ actions:
 
 ## New year
 
-The schedule is bundled, so it needs a new release every year. Update the constants at the top of
-`scripts/build_schedule.py`, run it on the new PDF, run the tests, and raise `version` in `manifest.json`.
-Without an update the sensors become `unknown` after their last date (January to March 2028).
+Everyone can add the new dates on the settings page (above). Without them the sensors become `unknown` after
+their last date (January to March 2028).
+
+To bundle a new year for all users, update the constants at the top of `scripts/build_schedule.py`, run it on
+the new PDF, run the tests and raise `version` in `manifest.json`.
