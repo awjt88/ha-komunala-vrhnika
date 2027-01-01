@@ -189,6 +189,11 @@ def test_parse_dates_rejects(text, error):
     assert caught.value.args == error
 
 
+def test_parse_dates_handles_long_runs_of_spaces():
+    """Took minutes, in which Home Assistant stood still."""
+    assert parse_dates("14. feb," + " " * 100_000 + "13. mar", 2028) == [date(2028, 2, 14), date(2028, 3, 13)]
+
+
 def test_parse_dates_reads_both_kpv_formats():
     assert parse_dates("9. avg , 30avg, 2*. \nnov (torek), 2028 24. jan;", 2027) == [
         date(2027, 8, 9), date(2027, 8, 30), date(2027, 11, 2), date(2028, 1, 24),
@@ -221,6 +226,12 @@ async def test_setup_from_home_location(hass, aioclient_mock):
     [
         {"json": {"address": {"municipality": "Ljubljana", "road": "Tržaška cesta"}}},
         {"json": {"error": "Unable to geocode"}},
+        {"json": []},
+        {"json": "text"},
+        {"json": {"address": []}},
+        {"json": {"address": None}},
+        {"json": {"address": {"municipality": "Vrhnika", "village": 5}}},
+        {"text": "<html>not json</html>"},
         {"status": 503},
         {"exc": TimeoutError},
     ],

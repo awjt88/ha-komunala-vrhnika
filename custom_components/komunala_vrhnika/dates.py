@@ -15,6 +15,7 @@ DATE = re.compile(
 
 def parse_dates(text: str, year: int) -> list[date]:
     """Raise ValueError(translation key, detail) rather than guess: a wrong date is a missed bin."""
+    text = " ".join(text.split())  # DATE takes quadratic time on a long run of spaces
     text = re.sub(r"odvoz na 14 dni:?", " ", text, flags=re.IGNORECASE)
     if rest := re.search(r"[^\s,;.*]+", DATE.sub(" ", text)):
         raise ValueError("unreadable", rest[0])

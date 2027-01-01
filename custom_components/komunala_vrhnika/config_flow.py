@@ -90,11 +90,14 @@ class RouteSteps:
                 timeout=aiohttp.ClientTimeout(total=10),
             ) as response:
                 response.raise_for_status()
-                address = (await response.json()).get("address", {})
+                answer = await response.json()
         except (aiohttp.ClientError, TimeoutError, ValueError):
             return {}
+        address = answer.get("address") if isinstance(answer, dict) else None
         # Other towns have a Tržaška cesta too.
-        return address if address.get("municipality") == "Vrhnika" else {}
+        if not isinstance(address, dict) or address.get("municipality") != "Vrhnika":
+            return {}
+        return {part: str(value) for part, value in address.items()}
 
     async def async_step_address(self, user_input=None):
         schedule = await self.hass.async_add_executor_job(load_schedule)
