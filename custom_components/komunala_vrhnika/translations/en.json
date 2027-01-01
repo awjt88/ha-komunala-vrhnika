@@ -1,0 +1,22 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Waste collection in Vrhnika",
+        "description": "Find your street and pick its route for each bin. If your house number is listed under \"malo vozilo\" (small truck), pick that one. Leave bio or packaging empty if it is not collected at your address.",
+        "data": {
+          "mixed": "Mixed waste (black bin)",
+          "bio": "Bio waste (brown bin)",
+          "packaging": "Packaging (yellow bin)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "mixed": { "name": "Mixed waste" },
+      "bio": { "name": "Bio waste" },
+      "packaging": { "name": "Packaging" }
+    }
+  }
+}

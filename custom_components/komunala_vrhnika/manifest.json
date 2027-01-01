@@ -1,0 +1,13 @@
+{
+  "domain": "komunala_vrhnika",
+  "name": "Komunala Vrhnika",
+  "codeowners": ["@awjt88"],
+  "config_flow": true,
+  "dependencies": ["http"],
+  "documentation": "https://github.com/awjt88/ha-komunala-vrhnika",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/awjt88/ha-komunala-vrhnika/issues",
+  "single_config_entry": true,
+  "version": "2027.1.0"
+}

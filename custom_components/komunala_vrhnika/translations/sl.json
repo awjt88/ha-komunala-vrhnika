@@ -1,0 +1,22 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Odvoz odpadkov na Vrhniki",
+        "description": "Poiščite svojo ulico in za vsak zabojnik izberite relacijo. Če je vaša hišna številka navedena pri »malo vozilo«, izberite to. Bio ali embalažo pustite prazno, če je na vašem naslovu ne odvažajo.",
+        "data": {
+          "mixed": "Mešani odpadki (črni zabojnik)",
+          "bio": "Bio odpadki (rjavi zabojnik)",
+          "packaging": "Embalaža (rumeni zabojnik)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "mixed": { "name": "Mešani odpadki" },
+      "bio": { "name": "Bio odpadki" },
+      "packaging": { "name": "Embalaža" }
+    }
+  }
+}
